@@ -5,6 +5,7 @@ Run:      py wifi_scanner12.py
 import csv
 import ipaddress
 import json
+import os
 import socket
 import sys
 import threading
@@ -33,7 +34,16 @@ BAD = "#ff6b6b"
 INTERVALS = {"30 seconds": 30, "1 minute": 60, "5 minutes": 300, "15 minutes": 900}
 RISKY = ("23 Telnet", "3389 Remote desktop")
 APP = Path(sys.executable if getattr(sys, "frozen", False) else __file__)
-DATA = APP.with_name("devices.json")
+if sys.platform == "linux":
+    # Keep user data in the invoking user's home, even when launched with sudo.
+    import pwd
+    sudo_user = os.environ.get("SUDO_USER")
+    data_home = Path(pwd.getpwnam(sudo_user).pw_dir) if sudo_user else Path.home()
+    data_dir = data_home / ".local" / "share" / "wifi-scanner"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    DATA = data_dir / "devices.json"
+else:
+    DATA = APP.with_name("devices.json")
 
 
 def vendor(mac):
@@ -168,7 +178,7 @@ class App(tk.Tk):
         self.start_scan()
 
     def start_tray(self):
-        if not pystray:
+        if sys.platform != "win32" or not pystray:
             return
         image = Image.new("RGB", (64, 64), BG)
         draw = ImageDraw.Draw(image)
