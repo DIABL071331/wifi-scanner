@@ -1,6 +1,6 @@
 # Wi-Fi Scanner
 
-A Windows desktop app for viewing devices connected to your **own local network**.
+A cross-platform desktop app for Windows and Linux (including Kali Linux). for viewing devices connected to your **own local network**.
 
 ## Features
 
@@ -20,10 +20,10 @@ The application sends ARP discovery traffic on the local network and attempts co
 
 ## Requirements
 
-- Windows 10 or Windows 11.
-- Python 3.10 or later.
-- Npcap installed (required by Scapy on Windows).
-- Administrator privileges may be needed for packet capture / ARP discovery.
+- Windows 10 or Windows 11, or a Linux desktop (including Kali Linux).
+- Python 3.10 or later when running from source.
+- On Windows: Npcap installed (required by Scapy).
+- On Linux: root privileges may be needed for ARP packet discovery. The Linux release does not install system packages automatically.
 
 ## Run from source
 
@@ -70,3 +70,29 @@ Issues and pull requests are welcome. Please:
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## Run on Kali Linux from source
+
+Open a terminal in the project folder and run:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-pip python3-tk
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+sudo --preserve-env=DISPLAY,XAUTHORITY .venv/bin/python wifi_scanner12.py
+```
+
+If the GUI does not open under sudo, use the Kali desktop's authorized root-capability workflow or run the app in a terminal session that has permission to create raw network sockets. Do not scan networks without permission.
+
+## Linux release
+
+Download the `wifi_scanner12` file from the GitHub Releases page. On Kali Linux, open a terminal in the download folder and run:
+
+```bash
+chmod +x wifi_scanner12
+sudo ./wifi_scanner12
+```
+
+On Linux, app data is saved in `~/.local/share/wifi-scanner/devices.json` for the invoking user. The Linux build is currently provided for x86_64 Linux; it is not an AppImage and may depend on the target system's glibc and desktop libraries.
