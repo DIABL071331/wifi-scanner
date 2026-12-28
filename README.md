@@ -39,7 +39,7 @@ The application sends ARP discovery traffic on the local network and attempts co
 5. Run:
 
    ```powershell
-   py src/wifi_scanner.py
+   py wifi_scanner12.py
    ```
 
 ## Build the Windows executable
@@ -53,7 +53,7 @@ py -m pip install pyinstaller
 Build:
 
 ```powershell
-py -m PyInstaller --onefile --windowed --name WiFi-Scanner src/wifi_scanner.py
+py -m PyInstaller --onefile --windowed --name WiFi-Scanner wifi_scanner12.py
 ```
 
 The executable will be created at `dist/WiFi-Scanner.exe`.
