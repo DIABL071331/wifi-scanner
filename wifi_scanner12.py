@@ -268,7 +268,13 @@ class App(tk.Tk):
         self.net.config(text="Offline" if self.ping is None else f"{self.ping} ms",
                         fg=BAD if self.ping is None else OK)
         if error:
-            self.status.config(text=f"Scan failed: {error}. Check Npcap or run as administrator.")
+            if sys.platform == "win32":
+                hint = "Check Npcap or run as administrator."
+            elif sys.platform == "linux":
+                hint = "Run with sudo to allow ARP network scanning."
+            else:
+                hint = "Check the required network-capture permissions."
+            self.status.config(text=f"Scan failed: {error}. {hint}")
             return
         new = self.track(rows)
         hour = time.strftime("%Y-%m-%d %H")
